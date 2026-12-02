@@ -1,0 +1,7 @@
+{
+  "checkpoint": "runs/improved_20260918_021451/train/weights/best.pt",
+  "imgsz": 416,
+  "default_confidence": 0.2,
+  "label": "YOLOv8n pothole detector",
+  "evaluation": "runs/improved_20260918_021451/evaluation.json"
+}

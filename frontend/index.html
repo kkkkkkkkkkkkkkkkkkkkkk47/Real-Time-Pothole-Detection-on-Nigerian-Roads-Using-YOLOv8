@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadwatch | Pothole detection</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Roadwatch home"><span class="brand-mark">RW</span><span>Roadwatch</span></a>
+      <div class="status"><span class="status-dot"></span><span id="modelStatus">Checking model</span></div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">Road inspection workspace</p>
+      <h1>A clearer view of<br><em>every pothole.</em></h1>
+      <p class="lede">Inspect a road image, compare detections with the original, and save your findings. Powered by YOLOv8n trained on international pothole data.</p>
+    </section>
+
+    <section class="workspace" aria-label="Pothole detection workspace">
+      <aside class="control-panel">
+        <div class="panel-heading"><span class="section-number">01</span><h2>Input</h2></div>
+        <div class="dropzone" id="dropzone">
+          <input id="fileInput" type="file" accept="image/*" hidden>
+          <div class="upload-icon">+</div>
+          <strong>Drop an image here</strong>
+          <span>or click to browse your files</span>
+          <button class="text-button" id="browseButton" type="button">Choose image</button>
+        </div>
+        <p class="file-details" id="fileDetails">JPG, PNG or WebP · up to 15 MB</p>
+        <button class="camera-button" id="sampleButton" type="button">Try a sample road image</button>
+        <button class="camera-button" id="cameraButton" type="button">Use camera</button>
+        <div class="camera-wrap" id="cameraWrap" hidden>
+          <video id="cameraVideo" autoplay playsinline></video>
+          <button class="capture-button" id="captureButton" type="button" disabled>Capture frame</button>
+        </div>
+
+        <div class="settings">
+          <div class="setting-row"><label for="confidence">Confidence threshold</label><output id="confidenceValue">20%</output></div>
+          <input id="confidence" type="range" min="5" max="95" value="20">
+          <div class="range-labels"><span>More detections</span><span>More certain</span></div>
+        </div>
+        <button class="run-button" id="runButton" type="button" disabled><span>Run detection</span><span class="arrow">→</span></button>
+        <button class="reset-button" id="resetButton" type="button" disabled>Clear inspection</button>
+        <p class="hint" id="hint" role="status" aria-live="polite">Add an image to begin.</p>
+      </aside>
+
+      <section class="result-panel">
+        <div class="panel-heading"><span class="section-number">02</span><h2>Inspection view</h2><span class="result-badge" id="resultBadge">Waiting</span></div>
+        <div class="view-toolbar">
+          <div class="view-switch" aria-label="Image view">
+            <button id="originalButton" type="button" aria-pressed="true" disabled>Original</button>
+            <button id="annotatedButton" type="button" aria-pressed="false" disabled>Detections</button>
+          </div>
+          <span id="imageDimensions">No image selected</span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="empty-state" id="emptyState"><div class="empty-grid"></div><span class="empty-cross">+</span><strong>Your inspection appears here</strong><span>Annotated potholes will be outlined on the image.</span></div>
+          <img id="resultImage" alt="Annotated pothole detection result" hidden>
+          <div class="loading" id="loading" hidden><span class="spinner"></span><span>Reading the road...</span></div>
+        </div>
+        <div class="metrics" id="metrics">
+          <div class="metric"><span>Detected potholes</span><strong id="countMetric">—</strong></div>
+          <div class="metric"><span>Processing time</span><strong id="latencyMetric">—</strong></div>
+          <div class="metric"><span>Model</span><strong id="modelMetric">YOLOv8n</strong></div>
+        </div>
+        <div class="detection-list" id="detectionList"></div>
+        <div class="export-actions">
+          <button id="downloadImage" type="button" disabled>Download annotated image</button>
+          <button id="downloadReport" type="button" disabled>Export report (JSON)</button>
+        </div>
+        <p class="result-note" id="resultNote">Your results and exports will appear after an inspection.</p>
+      </section>
+    </section>
+
+    <footer><span>International dataset · YOLOv8n</span><span>Images processed by your local server</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
